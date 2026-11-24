@@ -1,0 +1,69 @@
+{
+  "title": "Глаголы в настоящем времени",
+  "titleSv": "Verb: presens",
+  "date": "2026-11-24",
+  "summary": "Rivstart A1+A2 Övningsbok, стр. 10, упр. 6: настоящее время глаголов (-ar, -er, -r) и слова о семье и отношениях.",
+  "notes": "notes.html",
+  "sources": [
+    {"label": "Rivstart A1+A2 Övningsbok (Natur & Kultur), стр. 10"},
+    {"label": "Список слов из домашнего задания"}
+  ],
+  "sections": [
+    {
+      "title": "Отношения и семья",
+      "note": "Остальные слова из списка уже есть: varandra, ganska, bor, hemma, går, gör, tror, har, jätte-, duktig, särbo, själv, ihop — в уроке «Перевод», en pojke — в «Правилах чтения».",
+      "words": [
+        {"sv": "skild", "ru": "разведённый, разведённая", "pron": "ɧильд", "hint": "sk + i → [ɧ]", "ex": "Han är skild och har två barn.", "exRu": "Он разведён, у него двое детей."},
+        {"sv": "en flickvän", "ru": "девушка (в отношениях)", "pron": "фли́квэн", "hint": "flicka + vän; парень — en pojkvän", "ex": "Jag har en flickvän, Emilia.", "exRu": "У меня есть девушка, Эмилия."},
+        {"sv": "en tjej", "ru": "девушка, девчонка (разг.)", "pron": "щей", "hint": "tj → [щ]", "ex": "Vem är tjejen där?", "exRu": "Кто эта девушка?"},
+        {"sv": "en kille", "ru": "парень (разг.)", "pron": "щи́лле", "hint": "k + i → [щ]", "ex": "Killen heter Johan.", "exRu": "Парня зовут Юхан."},
+        {"sv": "en man", "ru": "мужчина; муж", "pron": "ман", "hint": "мн. ч. män [мэн]", "ex": "Min man jobbar som polis.", "exRu": "Мой муж работает полицейским."},
+        {"sv": "en fru", "ru": "жена, супруга", "pron": "фрю", "ex": "Hans fru kommer från Polen.", "exRu": "Его жена из Польши."},
+        {"sv": "en flicka", "ru": "девочка", "pron": "фли́кка", "hint": "мн. ч. flickor", "ex": "Flickan är sju år.", "exRu": "Девочке семь лет."}
+      ]
+    },
+    {
+      "title": "Глаголы из упражнения",
+      "note": "jobba, plugga, komma, förstå, ligga, bo и ha есть в предыдущих уроках.",
+      "words": [
+        {"sv": "att heta", "ru": "зваться, иметь имя", "pron": "хе́та", "hint": "jag heter [хе'тер] — меня зовут", "ex": "Jag heter Lorenzo.", "exRu": "Меня зовут Лоренцо."},
+        {"sv": "att prata", "ru": "говорить, разговаривать", "pron": "пра́та", "hint": "jag pratar; = att tala", "ex": "Vi pratar svenska.", "exRu": "Мы говорим по-шведски."},
+        {"sv": "att söka", "ru": "искать", "pron": "сё́ка", "hint": "jag söker [сё'кер]; söka jobb — искать работу", "ex": "Hon söker extrajobb.", "exRu": "Она ищет подработку."},
+        {"sv": "att vara", "ru": "быть", "pron": "ва́ра", "hint": "jag är [э] — я есть; неправильный глагол", "ex": "Jag är frisör.", "exRu": "Я парикмахер."},
+        {"sv": "att studera", "ru": "учиться, изучать", "pron": "студе́ра", "hint": "jag studerar; = plugga", "ex": "Jag studerar svenska.", "exRu": "Я изучаю шведский."},
+        {"sv": "att arbeta", "ru": "работать", "pron": "арбе́та", "hint": "jag arbetar; = jobba", "ex": "Hon arbetar inte nu.", "exRu": "Сейчас она не работает."},
+        {"sv": "ett extrajobb", "ru": "подработка", "pron": "э́кстрайобб", "ex": "Han har ett extrajobb på en restaurang.", "exRu": "Он подрабатывает в ресторане."},
+        {"sv": "en salong", "ru": "салон (парикмахерская)", "pron": "сало́ŋ", "hint": "ударение на последний слог", "ex": "Jag jobbar på en salong i city.", "exRu": "Я работаю в салоне в центре."},
+        {"sv": "ekonomi", "ru": "экономика", "pron": "экономи́", "hint": "plugga ekonomi — изучать экономику", "ex": "Emilia pluggar ekonomi.", "exRu": "Эмилия изучает экономику."}
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ob-6",
+      "title": "Övningsbok, упр. 6 (стр. 10): Skriv verben på rätt plats",
+      "task": "Skriv verben på rätt plats: jobbar · pluggar · kommer · söker · förstår · ligger · heter · pratar · är · har · bor",
+      "taskRu": "Вставьте глаголы из рамки. Каждый глагол нужен один раз.",
+      "parts": [
+        {"type": "blanks", "text": "Jag {{heter}} Lorenzo och jag {{kommer}} från Trieste. Trieste {{ligger}} i Italien. Jag {{är}} frisör och {{jobbar}} på en salong i city. Jag {{har}} en flickvän, Emilia. Vi {{bor}} inte ihop. Emilia {{pluggar}} ekonomi på universitetet. Hon arbetar inte nu, men hon {{söker}} extrajobb på restaurang. Emilia {{pratar}} inte italienska, men hon {{förstår}} lite.", "note": "Порядок: heter, kommer, ligger, är, jobbar, har, bor, pluggar, söker, pratar, förstår. В конце логика такая: не говорит по-итальянски, но немного понимает."}
+      ]
+    }
+  ],
+  "drills": [
+    {
+      "title": "Какая форма в presens?",
+      "items": [
+        {"word": "Jag ___ i Stockholm. (bo)", "focus": "___", "ru": "Я живу в Стокгольме.", "answer": "bor", "options": ["bor", "boar", "boer", "bo"], "why": "основа на гласную → +r: bo → bor"},
+        {"word": "Hon ___ svenska. (prata)", "focus": "___", "ru": "Она говорит по-шведски.", "answer": "pratar", "options": ["pratar", "prater", "pratr", "prata"], "why": "инфинитив на -a → +r: prata → pratar"},
+        {"word": "Vi ___ jobb. (söka)", "focus": "___", "ru": "Мы ищем работу.", "answer": "söker", "options": ["söker", "sökar", "söka", "sökr"], "why": "söka → söker: -a меняется на -er"},
+        {"word": "Göteborg ___ i Sverige. (ligga)", "focus": "___", "ru": "Гётеборг находится в Швеции.", "answer": "ligger", "options": ["ligger", "liggar", "ligga", "liggr"], "why": "ligga → ligger"},
+        {"word": "Jag ___ inte. (förstå)", "focus": "___", "ru": "Я не понимаю.", "answer": "förstår", "options": ["förstår", "förstar", "förståer", "förstå"], "why": "основа на гласную → +r: förstå → förstår"},
+        {"word": "De ___ Anna och Johan. (heta)", "focus": "___", "ru": "Их зовут Анна и Юхан.", "answer": "heter", "options": ["heter", "hetar", "heta", "hetr"], "why": "heta → heter; форма одна для всех лиц"},
+        {"word": "Du ___ två barn. (ha)", "focus": "___", "ru": "У тебя двое детей.", "answer": "har", "options": ["har", "haer", "hav", "ha"], "why": "ha → har"},
+        {"word": "Han ___ från Italien. (komma)", "focus": "___", "ru": "Он из Италии.", "answer": "kommer", "options": ["kommer", "kommar", "komma", "kommr"], "why": "komma → kommer"},
+        {"word": "Ni ___ på universitetet. (plugga)", "focus": "___", "ru": "Вы учитесь в университете.", "answer": "pluggar", "options": ["pluggar", "plugger", "plugga", "pluggr"], "why": "plugga → pluggar"},
+        {"word": "Jag ___ frisör. (vara)", "focus": "___", "ru": "Я парикмахер.", "answer": "är", "options": ["är", "varar", "varer", "vara"], "why": "vara — неправильный глагол: är"}
+      ]
+    }
+  ]
+}
