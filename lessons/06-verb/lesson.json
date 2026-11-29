@@ -1,0 +1,69 @@
+{
+  "title": "Что ты делаешь? Глаголы действия",
+  "titleSv": "Vad gör du?",
+  "date": "2026-11-29",
+  "summary": "Глаголы действия (стоять, сидеть, есть, пить, играть…), полезные фразы и Övningsbok, стр. 13, упр. C.",
+  "notes": "notes.html",
+  "sources": [
+    {"label": "Rivstart A1+A2 Övningsbok (Natur & Kultur), стр. 13"},
+    {"label": "Список слов из домашнего задания"}
+  ],
+  "sections": [
+    {
+      "title": "Глаголы",
+      "note": "att sova, att köra, att göra, att förstå, att plugga, att gå, att tro и att ligga уже есть в прошлых уроках.",
+      "words": [
+        {"sv": "att stå", "ru": "стоять", "pron": "сто", "hint": "jag står [стор]", "ex": "Han står vid dörren.", "exRu": "Он стоит у двери."},
+        {"sv": "att sitta", "ru": "сидеть", "pron": "си́тта", "hint": "jag sitter [си'ттер]", "ex": "Vi sitter i parken.", "exRu": "Мы сидим в парке."},
+        {"sv": "att köpa", "ru": "покупать", "pron": "щё́па", "hint": "jag köper [щё'пер]; k + ö → [щ]", "ex": "Jag köper mjölk.", "exRu": "Я покупаю молоко."},
+        {"sv": "att sälja", "ru": "продавать", "pron": "сэ́лья", "hint": "jag säljer [сэ'льер]; lj в середине: обе буквы читаются", "ex": "Hon säljer sin bil.", "exRu": "Она продаёт свою машину."},
+        {"sv": "att äta", "ru": "есть, кушать", "pron": "э́та", "hint": "jag äter [э'тер]", "ex": "Vi äter lunch klockan tolv.", "exRu": "Мы обедаем в двенадцать."},
+        {"sv": "att dricka", "ru": "пить", "pron": "дри́кка", "hint": "jag dricker [дри'ккер]", "ex": "Jag dricker kaffe varje morgon.", "exRu": "Я пью кофе каждое утро."},
+        {"sv": "att ringa", "ru": "звонить", "pron": "ри́ŋа", "hint": "jag ringer [ри'ŋер]; ng → [ŋ]", "ex": "Jag ringer dig i kväll.", "exRu": "Я позвоню тебе вечером."},
+        {"sv": "att skratta", "ru": "смеяться", "pron": "скра́тта", "hint": "jag skrattar; sk + a → [ск]", "ex": "Barnen skrattar.", "exRu": "Дети смеются."},
+        {"sv": "att gråta", "ru": "плакать", "pron": "гро́та", "hint": "jag gråter [гро'тер]", "ex": "Varför gråter du?", "exRu": "Почему ты плачешь?"},
+        {"sv": "att titta på", "ru": "смотреть на", "pron": "ти́тта по", "hint": "jag tittar på; titta på tv — смотреть телевизор", "ex": "Vi tittar på en film.", "exRu": "Мы смотрим фильм."},
+        {"sv": "att lyssna på", "ru": "слушать (кого-то, что-то)", "pron": "лю́сна по", "hint": "jag lyssnar på; без på — просто «слушать»", "ex": "Jag lyssnar på musik.", "exRu": "Я слушаю музыку."},
+        {"sv": "att skriva", "ru": "писать", "pron": "скри́ва", "hint": "jag skriver [скри'вер]; sk перед согласной → [ск]", "ex": "Hon skriver ett mejl.", "exRu": "Она пишет письмо."},
+        {"sv": "att läsa", "ru": "читать; изучать (предмет)", "pron": "лэ́са", "hint": "jag läser [лэ'сер]; läsa svenska — изучать шведский", "ex": "Jag läser en bok.", "exRu": "Я читаю книгу."},
+        {"sv": "att leka", "ru": "играть (о детях, в игры)", "pron": "ле́ка", "hint": "jag leker [ле'кер]", "ex": "Barnen leker i parken.", "exRu": "Дети играют в парке."},
+        {"sv": "att spela", "ru": "играть (в спорт, на инструменте)", "pron": "спе́ла", "hint": "jag spelar; spela fotboll, spela gitarr", "ex": "Han spelar fotboll.", "exRu": "Он играет в футбол."},
+        {"sv": "att springa", "ru": "бежать, бегать", "pron": "спри́ŋа", "hint": "jag springer [спри'ŋер]", "ex": "Jag springer varje morgon.", "exRu": "Я бегаю каждое утро."},
+        {"sv": "att röka", "ru": "курить", "pron": "рё́ка", "hint": "jag röker [рё'кер]", "ex": "Röker du?", "exRu": "Ты куришь?"},
+        {"sv": "att åka", "ru": "ехать (на транспорте)", "pron": "о́ка", "hint": "jag åker [о'кер]; gå — идти пешком", "ex": "Vi åker buss till jobbet.", "exRu": "Мы ездим на работу на автобусе."},
+        {"sv": "att höra", "ru": "слышать", "pron": "хё́ра", "hint": "jag hör [хёр]", "ex": "Hör du mig?", "exRu": "Ты меня слышишь?"}
+      ]
+    },
+    {
+      "title": "Фразы и слова",
+      "note": "men, med, ska, en tand, en tandläkare и jag jobbar som … уже есть в прошлых уроках.",
+      "words": [
+        {"sv": "såklart", "ru": "конечно, разумеется", "pron": "сокла́(р)т", "hint": "rt — r почти не слышна", "ex": "Såklart kommer jag!", "exRu": "Конечно, я приду!"},
+        {"sv": "trevligt att träffas", "ru": "приятно познакомиться", "pron": "тре́вликт ат трэ́ффас", "hint": "g в trevligt звучит как [к]", "ex": "Hej, jag heter Anna. Trevligt att träffas!", "exRu": "Привет, я Анна. Приятно познакомиться!"},
+        {"sv": "trevlig", "ru": "приятный, милый, любезный", "pron": "тре́вли(г)", "hint": "-ig на конце: g почти не слышна; Trevlig helg! — Хороших выходных!", "ex": "Hon är väldigt trevlig.", "exRu": "Она очень приятная."},
+        {"sv": "min", "ru": "мой, моя", "pron": "мин", "hint": "min (en-слова), mitt (ett-слова), mina (мн. ч.)", "ex": "Min sambo heter Christina.", "exRu": "Мою девушку (партнёршу) зовут Кристина."},
+        {"sv": "Jag är projektledare.", "ru": "Я руководитель проекта, менеджер.", "pron": "я э пруɧэ́ктледаре", "hint": "профессия без артикля; en projektledare"}
+      ]
+    },
+    {
+      "title": "Из упражнения C",
+      "words": [
+        {"sv": "ett efternamn", "ru": "фамилия", "pron": "э́фтернамн", "hint": "efter (после) + namn (имя); förnamn — имя", "ex": "Jag heter López i efternamn.", "exRu": "Моя фамилия Лопес."},
+        {"sv": "en psykolog", "ru": "психолог", "pron": "сюкуло́г", "hint": "p в ps не читается; ударение на последний слог", "ex": "Jag är psykolog.", "exRu": "Я психолог."},
+        {"sv": "pedagogik", "ru": "педагогика", "pron": "педагоги́к", "hint": "g здесь твёрдое: [г]", "ex": "Hon pluggar pedagogik.", "exRu": "Она изучает педагогику."},
+        {"sv": "en sambo", "ru": "партнёр, с которым живут вместе (без брака)", "pron": "са́мбу", "hint": "sam (вместе) + bo (жить); ср. en särbo", "ex": "Min sambo heter Christina.", "exRu": "Мою партнёршу зовут Кристина."}
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ob-c-13",
+      "title": "Övningsbok, упр. C (стр. 13): Skriv ett ord som passar",
+      "task": "Skriv ett ord som passar. Ibland får du hjälp med första bokstaven.",
+      "taskRu": "Впишите по одному слову. Если перед пропуском стоит буква, слово начинается с неё: допишите остальное (можно и всё слово целиком).",
+      "parts": [
+        {"type": "blanks", "text": "Arturo heter jag och jag k{{ommer|kommer}} från Mexiko. Jag heter López i e{{fternamn|efternamn}}. Jag t{{alar|talar}} spanska, engelska {{och}} svenska. Jag {{är}} psykolog. Min sambo h{{eter|heter}} Christina. Hon p{{luggar|pluggar}} pedagogik {{på|vid}} universitetet. Vi b{{or|bor}} i Sverige nu, {{i}} Stockholm. Christina j{{obbar|jobbar}} extra som servitör {{på}} en italiensk restaurang. Christina och jag {{har}} två barn, en p{{ojke|pojke}}, John, och en f{{licka|flicka}}, Sofia.", "note": "heta i efternamn — носить фамилию. jobba extra som … — подрабатывать кем-то. på universitetet, på en restaurang, но i Stockholm."}
+      ]
+    }
+  ]
+}
