@@ -54,4 +54,6 @@ jobs:
           cache-to: type=gha,mode=max
       - name: Summary
         run: |
-          echo "Image: \`${{ env.REGISTRY }}/${{ env.IMAGE }}:${{ steps.meta.outputs.version }}@${{ steps.build.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
+          ref="${{ env.REGISTRY }}/${{ env.IMAGE }}:${{ steps.meta.outputs.version }}@${{ steps.build.outputs.digest }}"
+          echo "IMAGE_REF=$ref"
+          echo "Image: \`$ref\`" >> "$GITHUB_STEP_SUMMARY"

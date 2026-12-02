@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Validates lessons/index.json and every lesson folder. Usage: node scripts/validate.mjs
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,6 +14,12 @@ if (!Array.isArray(index.lessons)) err('index.json', '"lessons" must be an array
 if (new Set(index.lessons).size !== index.lessons.length) err('index.json', 'duplicate lesson ids');
 
 let totalWords = 0, totalDrills = 0;
+// Same word in two lessons splits its progress; compare without en/ett/att and trailing punctuation.
+const coreForm = sv => sv.toLowerCase().replace(/^(en|ett|att)\s+/, '').replace(/[\s!?.,-]+$/, '').trim();
+const wordHome = new Map();
+for (const dir of readdirSync(join(root, 'lessons'), { withFileTypes: true })) {
+  if (dir.isDirectory() && !index.lessons.includes(dir.name)) err('index.json', `lesson folder "${dir.name}" is not listed`);
+}
 for (const id of index.lessons) {
   const dir = join(root, 'lessons', id);
   const file = join(dir, 'lesson.json');
@@ -68,6 +74,9 @@ for (const id of index.lessons) {
       if (!w.pron) err(where, `"${w.sv}" needs "pron" (Cyrillic pronunciation, stress with ́)`);
       if (seen.has(w.sv)) err(where, `duplicate word "${w.sv}"`);
       seen.add(w.sv);
+      const prev = wordHome.get(coreForm(w.sv || ''));
+      if (prev && prev.lesson !== id) err(where, `"${w.sv}" already exists in lesson ${prev.lesson} as "${prev.sv}"`);
+      else wordHome.set(coreForm(w.sv || ''), { lesson: id, sv: w.sv });
       if (w.ex && !w.exRu) err(where, `"${w.sv}" has ex but no exRu`);
       totalWords++;
     }
