@@ -2,7 +2,7 @@
 
 This repo is a Swedish learning portal with a Russian UI (flashcards, spaced repetition, quizzes, written book exercises). It runs on the home server eva00 and is deployed through `liamniou/gitops`. The learners are Russian speakers studying with **Rivstart A1+A2** (Textbok and Övningsbok).
 
-These instructions are written for an agent that works through **GitHub MCP, Google Sheets MCP, a browser (for reading homework on Preply) and its own credentials vault**: it can read and write files in GitHub repos and read GitHub Actions results, but it has no shell, no access to eva00 and no browser. Steps that need more than that are marked **🖥 host only**. Don't attempt them; tell the user they're pending.
+These instructions are written for an agent that works through **GitHub MCP, Google Sheets MCP, a browser (for reading homework on Preply) and its own credentials vault**: it can read and write files in GitHub repos, read GitHub Actions results and read Preply messages, but it has no shell and no access to eva00. Steps that need more than that are marked **🖥 host only**. Don't attempt them; tell the user they're pending.
 
 ## Hard rules
 
