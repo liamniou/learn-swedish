@@ -1,0 +1,71 @@
+{
+  "title": "Перевод: каждый день и иногда",
+  "titleSv": "Varje dag och ibland",
+  "date": "2026-11-30",
+  "summary": "Рабочий лист «Переведи на шведский» (10 предложений), слова varje dag, ibland, olika и фразы для знакомства.",
+  "notes": "notes.html",
+  "sources": [
+    {"label": "Preply: задание от преподавателя, 30.11.2026 (рабочий лист «Переведи на шведский»)"},
+    {"label": "Список слов из домашнего задания"}
+  ],
+  "sections": [
+    {
+      "title": "Новые слова",
+      "note": "Остальные слова из списка уже есть в прошлых уроках.",
+      "words": [
+        {"sv": "olika", "ru": "разные, различные", "pron": "у́лика", "hint": "не меняется: olika språk, olika länder", "ex": "Vi pratar olika språk hemma.", "exRu": "Дома мы говорим на разных языках."},
+        {"sv": "ibland", "ru": "иногда", "pron": "ибла́нд", "hint": "если предложение начинается с ibland, глагол идёт перед подлежащим: Ibland läser jag.", "ex": "Ibland jobbar jag hemma.", "exRu": "Иногда я работаю из дома."},
+        {"sv": "varje dag", "ru": "каждый день", "pron": "ва́рье да(г)", "hint": "varje + слово без артикля: varje vecka, varje morgon", "ex": "Jag pluggar svenska varje dag.", "exRu": "Я занимаюсь шведским каждый день."},
+        {"sv": "vad", "ru": "что", "pron": "ва(д)", "hint": "d на конце почти не слышна", "ex": "Vad gör du?", "exRu": "Что ты делаешь?"},
+        {"sv": "att tala", "ru": "говорить (на языке)", "pron": "та́ла", "hint": "jag talar; = att prata, но чуть официальнее", "ex": "Hon talar tre språk.", "exRu": "Она говорит на трёх языках."}
+      ]
+    },
+    {
+      "title": "Знакомство: фразы",
+      "note": "Фразы из начала главы 1, которых ещё не было в портале.",
+      "words": [
+        {"sv": "Vad heter du?", "ru": "Как тебя зовут?", "pron": "ва хе́тер дю?"},
+        {"sv": "Jag heter …", "ru": "Меня зовут …", "pron": "я хе́тер"},
+        {"sv": "Jag heter … i efternamn.", "ru": "Моя фамилия — …", "pron": "я хе́тер … и э́фтернамн", "hint": "i efternamn — «по фамилии»"},
+        {"sv": "Varifrån kommer du?", "ru": "Откуда ты?", "pron": "ва́рифрон ко́ммер дю?", "hint": "то же: Var kommer du ifrån?"},
+        {"sv": "Jag kommer från …", "ru": "Я из …", "pron": "я ко́ммер фрон"},
+        {"sv": "Vad talar du för språk?", "ru": "На каких языках ты говоришь?", "pron": "ва та́лар дю фёр спрок?", "hint": "vad … för — какой, что за"}
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "oversattning-2",
+      "title": "Переведи на шведский (рабочий лист)",
+      "task": "Översätt till svenska.",
+      "taskRu": "Переведите на шведский. После проверки вы увидите образец. Если ваш вариант тоже правильный, нажмите «Засчитать».",
+      "parts": [
+        {"label": "1", "type": "write", "rows": 2, "prompt": "Ты каждый день говоришь дома на разных языках.", "answer": ["Du pratar olika språk hemma varje dag.", "Du talar olika språk hemma varje dag.", "Varje dag pratar du olika språk hemma.", "Varje dag talar du olika språk hemma.", "Du pratar olika språk varje dag hemma.", "Du talar olika språk varje dag hemma."], "note": "«На языке» — без предлога: prata/tala olika språk. Если начать с varje dag, глагол идёт перед подлежащим: Varje dag pratar du …"},
+        {"label": "2", "type": "write", "rows": 2, "prompt": "Ты занимаешься дома шведским?", "answer": ["pluggar du svenska hemma?", "studerar du svenska hemma?", "läser du svenska hemma?"], "note": "Вопрос без вопросительного слова начинается с глагола. «Заниматься языком» — plugga / studera / läsa svenska."},
+        {"label": "3", "type": "write", "rows": 2, "prompt": "Что ты слушаешь дома каждый день?", "answer": ["Vad lyssnar du på hemma varje dag?", "Vad lyssnar du på varje dag hemma?"], "note": "lyssna på: в вопросе с vad предлог på остаётся после глагола и подлежащего."},
+        {"label": "4", "type": "write", "rows": 2, "prompt": "Я не курю дома, но он курит дома каждый день.", "answer": ["Jag röker inte hemma, men han röker hemma varje dag.", "Jag röker inte hemma, men han röker varje dag hemma.", "Jag röker inte hemma men han röker hemma varje dag."], "note": "inte — сразу после глагола: jag röker inte."},
+        {"label": "5", "type": "write", "rows": 2, "prompt": "Она не работает врачом, но она учится на врача.", "answer": ["Hon jobbar inte som läkare, men hon pluggar till läkare.", "Hon jobbar inte som läkare, men hon studerar till läkare.", "Hon arbetar inte som läkare, men hon pluggar till läkare.", "Hon arbetar inte som läkare, men hon studerar till läkare.", "Hon jobbar inte som läkare, men pluggar till läkare.", "Hon jobbar inte som läkare, men studerar till läkare.", "Hon arbetar inte som läkare, men pluggar till läkare.", "Hon arbetar inte som läkare, men studerar till läkare."], "note": "jobba som läkare — работать врачом, plugga till läkare — учиться на врача. Профессия без артикля."},
+        {"label": "6", "type": "write", "rows": 2, "prompt": "Мы не живём вместе, но понимаем друг друга.", "answer": ["Vi bor inte ihop, men vi förstår varandra.", "Vi bor inte tillsammans, men vi förstår varandra.", "Vi bor inte ihop, men förstår varandra.", "Vi bor inte tillsammans, men förstår varandra."], "note": "bo ihop / bo tillsammans — жить вместе. förstå varandra — понимать друг друга."},
+        {"label": "7", "type": "write", "rows": 2, "prompt": "Иногда она смеётся, а иногда она плачет.", "answer": ["Ibland skrattar hon, och ibland gråter hon.", "Ibland skrattar hon, men ibland gråter hon."], "note": "После ibland глагол на втором месте: Ibland skrattar hon (не «ibland hon skrattar»). Русское «а» здесь — och или men."},
+        {"label": "8", "type": "write", "rows": 2, "prompt": "Каждый день мы занимаемся вместе, но иногда я читаю сам.", "answer": ["Varje dag pluggar vi ihop, men ibland läser jag själv.", "Varje dag pluggar vi tillsammans, men ibland läser jag själv.", "Varje dag studerar vi ihop, men ibland läser jag själv.", "Varje dag studerar vi tillsammans, men ibland läser jag själv.", "Vi pluggar ihop varje dag, men ibland läser jag själv.", "Vi pluggar tillsammans varje dag, men ibland läser jag själv.", "Vi studerar ihop varje dag, men ibland läser jag själv.", "Vi studerar tillsammans varje dag, men ibland läser jag själv."], "note": "Два раза порядок «глагол перед подлежащим»: Varje dag pluggar vi …, ibland läser jag … själv — сам, без других."},
+        {"label": "9", "type": "write", "rows": 2, "prompt": "Он работает официантом, а она работает медсестрой.", "answer": ["Han jobbar som servitör, och hon jobbar som sjuksköterska.", "Han jobbar som servitör, men hon jobbar som sjuksköterska.", "Han arbetar som servitör, och hon arbetar som sjuksköterska.", "Han arbetar som servitör, men hon arbetar som sjuksköterska."], "note": "jobba som + профессия без артикля."},
+        {"label": "10", "type": "write", "rows": 2, "prompt": "Каждый день она бегает, а он сидит дома.", "answer": ["Varje dag springer hon, och han sitter hemma.", "Varje dag springer hon, men han sitter hemma.", "Hon springer varje dag, och han sitter hemma.", "Hon springer varje dag, men han sitter hemma."], "note": "springa — бегать, sitta hemma — сидеть дома. После varje dag в начале: springer hon."}
+      ]
+    }
+  ],
+  "drills": [
+    {
+      "title": "Где глагол?",
+      "items": [
+        {"word": "Ibland ___ svenska.", "focus": "___", "ru": "Иногда я говорю по-шведски.", "answer": "pratar jag", "options": ["pratar jag", "jag pratar"], "why": "первым стоит ibland → глагол второй, подлежащее после него"},
+        {"word": "Varje dag ___ hemma.", "focus": "___", "ru": "Каждый день она бегает дома.", "answer": "springer hon", "options": ["springer hon", "hon springer"], "why": "varje dag в начале → глагол второй"},
+        {"word": "___ svenska varje dag.", "focus": "___", "ru": "Я занимаюсь шведским каждый день.", "answer": "Jag pluggar", "options": ["Jag pluggar", "Pluggar jag"], "why": "начинаем с подлежащего → обычный порядок; «Pluggar jag …» было бы вопросом"},
+        {"word": "Hon röker ___ hemma.", "focus": "___", "ru": "Она не курит дома.", "answer": "inte", "options": ["inte", "inte röker"], "why": "inte — сразу после глагола"},
+        {"word": "Nu ___ i Sverige.", "focus": "___", "ru": "Сейчас мы живём в Швеции.", "answer": "bor vi", "options": ["bor vi", "vi bor"], "why": "nu в начале → глагол второй"},
+        {"word": "Vad ___ på?", "focus": "___", "ru": "Что ты слушаешь?", "answer": "lyssnar du", "options": ["lyssnar du", "du lyssnar"], "why": "вопросительное слово + глагол + подлежащее"},
+        {"word": "I dag ___ hemma.", "focus": "___", "ru": "Сегодня он дома.", "answer": "är han", "options": ["är han", "han är"], "why": "i dag в начале → глагол второй"},
+        {"word": "Ibland ___ själv.", "focus": "___", "ru": "Иногда я читаю сам.", "answer": "läser jag", "options": ["läser jag", "jag läser"], "why": "ibland в начале → глагол второй"}
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 This repo is a Swedish learning portal with a Russian UI (flashcards, spaced repetition, quizzes, written book exercises). It runs on the home server eva00 and is deployed through `liamniou/gitops`. The learners are Russian speakers studying with **Rivstart A1+A2** (Textbok and Övningsbok).
 
-These instructions are written for an agent that works **only through GitHub MCP and Google Sheets MCP**: it can read and write files in GitHub repos and read GitHub Actions results, but it has no shell, no access to eva00 and no browser. Steps that need more than that are marked **🖥 host only**. Don't attempt them; tell the user they're pending.
+These instructions are written for an agent that works through **GitHub MCP, Google Sheets MCP and (for reading homework) a browser logged in to Preply**: it can read and write files in GitHub repos and read GitHub Actions results, but it has no shell, no access to eva00 and no browser. Steps that need more than that are marked **🖥 host only**. Don't attempt them; tell the user they're pending.
 
 ## Hard rules
 
@@ -15,19 +15,47 @@ These instructions are written for an agent that works **only through GitHub MCP
 
 ## Workflow
 
-### 1. Collect the homework
+### 1. Fetch new homework from Preply
 
-The user sends some combination of:
-- **New words** in the Google Sheet (step 2), sometimes also pasted in the message.
-- **A book page**: "textbok s 14", "övningsbok s 10", "övn s 13". If they reference a page without a screenshot or retyped text, **ask for a screenshot**. The book PDFs are not in the repo and must never be added.
-- **A worksheet image**, e.g. "Предложения на перевод".
-- **A listening track**: "трек 5". See step 5.
+Homework comes from the tutor, **Eleonora K.**, as direct messages on Preply: https://preply.com/en/home → **Messages** (conversation https://preply.com/en/messages/24009443). It needs a browser session logged in to Preply. If you're not logged in, ask the user to log in; the login is the `preply.com` item in Vaultwarden. Never type, print or store the password yourself.
+
+1. Find what's already done. Every lesson has `date` = the day of the Preply message it came from (see the table below). Take the newest `date` in `lessons/*/lesson.json`.
+2. Open the conversation and read every tutor message **after** that date. Ignore Preply system messages (surveys, lesson reminders).
+3. **All tutor messages from one day are one homework → one new lesson**, with that day as `date`. If several days are unprocessed, make one lesson per day, oldest first.
+4. Decode the short notes:
+
+   | Tutor writes | Meaning |
+   | --- | --- |
+   | `слова`, `ord` | new words: read the Google Sheet (step 2) |
+   | `bok s 11`, `textbok`, `стр 14` | Rivstart **Textbok**, page N |
+   | `övningsbok s 10`, `övn s 13` | Rivstart **Övningsbok** (workbook), page N |
+   | `слушать`, `трек 5` | listening exercise, track N (step 5) |
+   | `перевод` + an image | a translation worksheet: turn it into a `write` exercise with model answers |
+   | `читать` + an image | a reading text or word list |
+
+5. **Attached images** (worksheets, word lists) are on the message as `preply.com/files/<id>`. Open each one and read it. Never commit the image itself.
+6. **Book pages** are not in Preply or the repo. If you can't see the page, ask the user for a screenshot of that page.
+
+Processed so far (keep this table up to date when you add a lesson):
+
+| Preply message | Tutor's note | Lesson |
+| --- | --- | --- |
+| 21.10 + 26.10 | reading rules image, `это читать` | `01-uttal` |
+| 28.10 | `bok s 11 слушать, слова` | `02-jobb` |
+| 02.11 | `стр 14 слушать трек 5` | `03-yrken` |
+| 04.11 | translation worksheet (variant 1) | `04-oversattning` |
+| 18.11 | `övningsbok s 10`, `слова` | `05-presens` |
+| 25.11 | `övn s 13, ord` | `06-verb` |
+| 30.11 | worksheet «Переведи на шведский», `перевод, слова` | `07-varje-dag` |
+
+The user may also send homework directly in chat (words, screenshots). Treat that the same way.
 
 ### 2. Fetch words from Google Sheets
 
 Sheet: https://docs.google.com/spreadsheets/d/1iDYxsVlxWKDL4AlM3Fa8CVRr6hsKgC95AlgDutlhepc/edit?gid=0#gid=0 (spreadsheet id `1iDYxsVlxWKDL4AlM3Fa8CVRr6hsKgC95AlgDutlhepc`, first sheet, `gid=0`).
 
-- Read the whole first sheet with Google Sheets MCP. Column A is Swedish and column B is Russian. Ignore other columns and any header row.
+- Read the whole first sheet (`Лист1`) with Google Sheets MCP. Column A is Swedish and column B is Russian. Column C, when filled, is the learner's own pronunciation memo (`гор` for går, `улика` for olika). Don't import it, but it's a useful check for your `pron`. Ignore stray single letters there (`y`, `o`).
+- The sheet is private to the owner's Google account. If the MCP can't read it, ask the user; don't try public export URLs.
 - The sheet is **cumulative**: it holds every word given so far, not only the new ones. Most rows already exist in the portal.
 - Rows can be messy: a verb in its present form (`bor`, `sitter`), a noun without en/ett (`tand`), a phrase (`Vad jobbar du med?`), a trailing `-` (`jätte-`), a missing translation, or a stray letter in an extra column. Normalize them as in step 3.
 
@@ -35,7 +63,7 @@ Sheet: https://docs.google.com/spreadsheets/d/1iDYxsVlxWKDL4AlM3Fa8CVRr6hsKgC95A
 
 1. Read `lessons/index.json`, then every `lessons/<id>/lesson.json`, and collect every `sv` (and verb `hint`s).
 2. Normalize every sheet word to portal form:
-   - **Verbs** go in as `att` + infinitive. Present `bor` → `att bo`, `pratar` → `att prata`, `söker` → `att söka`, `förstår` → `att förstå`, `är` → `att vara`, `gör` → `att göra`. Keep particles: `tittar på` → `att titta på`.
+   - **Verbs** go in as `att` + infinitive. Then compare the **infinitive** with existing words: `ligger` → `att ligga`, `sover` → `att sova` and `kör` → `att köra` already exist even though no "jag …" hint mentions those forms. Present `bor` → `att bo`, `pratar` → `att prata`, `söker` → `att söka`, `förstår` → `att förstå`, `är` → `att vara`, `gör` → `att göra`. Keep particles: `tittar på` → `att titta på`.
    - **Nouns** go in with `en`/`ett`: `tand` → `en tand`, `efternamn` → `ett efternamn`. Check the gender in a dictionary (svenska.se, Lexin); don't guess.
    - **Phrases and sentences** stay as given: `Jag är lärare`, `Vad jobbar du med?`.
    - Adjectives, adverbs, pronouns and particles stay bare: `duktig`, `hemma`, `min`, `jätte-`.
@@ -107,8 +135,8 @@ In `liamniou/gitops`, file `eva00/learn-swedish/compose.yaml`, replace the `imag
 ## Content guidelines
 
 - All titles, notes and translations are in **Russian**. Book instructions (`task`) stay in Swedish, with a Russian `taskRu`.
-- `date` is the day the homework was given (YYYY-MM-DD).
-- Credit sources in `sources` (`Rivstart A1+A2 Övningsbok (Natur & Kultur), стр. 13`, `Список слов из домашнего задания`). Never add URLs to book content.
+- `date` is the date of the Preply message (YYYY-MM-DD). The next agent uses it to know which messages are done, so get it right.
+- Credit sources in `sources`: the Preply message (`Preply: задание от преподавателя, 30.11.2026`), the book (`Rivstart A1+A2 Övningsbok (Natur & Kultur), стр. 13`), and `Список слов из домашнего задания`. Never add URLs to book content.
 - `notes.html` is an HTML fragment (no `<html>`/`<body>`). Use `<h2>`, `<p>`, `<ul>`, `<table>` and `<div class="callout">`. Wrap Swedish in `<i lang="sv">`. Write it in your own words; don't copy the book's FOKUS boxes.
 
 ## Reference: lesson.json
