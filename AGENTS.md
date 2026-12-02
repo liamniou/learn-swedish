@@ -2,7 +2,7 @@
 
 This repo is a Swedish learning portal with a Russian UI (flashcards, spaced repetition, quizzes, written book exercises). It runs on the home server eva00 and is deployed through `liamniou/gitops`. The learners are Russian speakers studying with **Rivstart A1+A2** (Textbok and Övningsbok).
 
-These instructions are written for an agent that works through **GitHub MCP, Google Sheets MCP and (for reading homework) a browser logged in to Preply**: it can read and write files in GitHub repos and read GitHub Actions results, but it has no shell, no access to eva00 and no browser. Steps that need more than that are marked **🖥 host only**. Don't attempt them; tell the user they're pending.
+These instructions are written for an agent that works through **GitHub MCP, Google Sheets MCP, a browser (for reading homework on Preply) and its own credentials vault**: it can read and write files in GitHub repos and read GitHub Actions results, but it has no shell, no access to eva00 and no browser. Steps that need more than that are marked **🖥 host only**. Don't attempt them; tell the user they're pending.
 
 ## Hard rules
 
@@ -17,7 +17,7 @@ These instructions are written for an agent that works through **GitHub MCP, Goo
 
 ### 1. Fetch new homework from Preply
 
-Homework comes from the tutor, **Eleonora K.**, as direct messages on Preply: https://preply.com/en/home → **Messages** (conversation https://preply.com/en/messages/24009443). It needs a browser session logged in to Preply. If you're not logged in, ask the user to log in; the login is the `preply.com` item in Vaultwarden. Never type, print or store the password yourself.
+Homework comes from the tutor, **Eleonora K.**, as direct messages on Preply: https://preply.com/en/home → **Messages** (conversation https://preply.com/en/messages/24009443). It needs a browser session logged in to Preply. If you're not logged in, log in yourself with the Preply email and password from **your own vault**: https://preply.com/en/login, the email/password form (not "Continue with Google"), and tick "Remember me". Use the credentials only to fill the login form: never print them, write them into files, commits or messages, or pass them to any other site. Ask the user only if the vault has no Preply entry, the login fails, or Preply asks for a verification code.
 
 1. Find what's already done. Every lesson has `date` = the day of the Preply message it came from (see the table below). Take the newest `date` in `lessons/*/lesson.json`.
 2. Open the conversation and read every tutor message **after** that date. Ignore Preply system messages (surveys, lesson reminders).
