@@ -47,6 +47,7 @@ Processed so far (keep this table up to date when you add a lesson):
 | 18.11 | `övningsbok s 10`, `слова` | `05-presens` |
 | 25.11 | `övn s 13, ord` | `06-verb` |
 | 30.11 | worksheet «Переведи на шведский», `перевод, слова` | `07-varje-dag` |
+| 02.12 | `учить слова, слушать трек 10 на стр 18` | `08-hur-mar-du` |
 
 The user may also send homework directly in chat (words, screenshots). Treat that the same way.
 
