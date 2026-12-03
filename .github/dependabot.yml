@@ -1,6 +1,8 @@
 version: 2
 updates:
   - package-ecosystem: "docker"
+    assignees:
+      - "liamniou"
     directory: "/"
     schedule:
       interval: "weekly"
@@ -8,6 +10,8 @@ updates:
     commit-message:
       prefix: "deps(docker)"
   - package-ecosystem: "github-actions"
+    assignees:
+      - "liamniou"
     directory: "/"
     schedule:
       interval: "monthly"
