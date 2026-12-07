@@ -2,7 +2,7 @@
   "title": "Интересы и чувства",
   "titleSv": "Jag trivs",
   "date": "2026-12-07",
-  "summary": "Новые слова из списка: интересы, «скучать по», «нравиться», «знать», «вместе». Задания из рабочей тетради стр. 15–16 будут добавлены позже.",
+  "summary": "Новые слова из списка: интересы, «скучать по», «нравиться», «знать», «вместе». Задания из рабочей тетради стр. 15–16: диалоги и предлоги.",
   "sources": [
     {"label": "Preply: задание от преподавателя, 07.12.2026 (Övn s 15,16; слова)"},
     {"label": "Rivstart A1+A2 Övningsbok (Natur & Kultur), стр. 15–16"},
@@ -20,6 +20,33 @@
         {"sv": "en kväll", "ru": "вечер", "pron": "квэлль", "hint": "i kväll — сегодня вечером", "ex": "Vi ses i kväll.", "exRu": "Увидимся сегодня вечером."},
         {"sv": "att veta", "ru": "знать", "pron": "вэ́та", "hint": "jag vet [вэт]", "ex": "Jag vet inte.", "exRu": "Я не знаю."},
         {"sv": "tillsammans", "ru": "вместе", "pron": "тильса́мманс", "ex": "Vi äter middag tillsammans.", "exRu": "Мы ужинаем вместе."}
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ob-1-15",
+      "title": "Övningsbok, упр. 1 (стр. 15): Dialog",
+      "task": "Skriv orden och fraserna där de passar i dialogerna.",
+      "taskRu": "Вставьте слова и фразы из рамки в диалоги. Рамка: är lugnt, jobbigt, fint, med dig, krya på, bara, hur mår, faktiskt, är läget, hur är det.",
+      "parts": [
+        {"label": "1", "type": "blanks", "text": "— Hej! {{Hur är det|hur är det}} med dig? — Det är riktigt bra, {{faktiskt}}. Själv då? — Jo, det är bra!"},
+        {"label": "2", "type": "blanks", "text": "— Hej! Hur är det {{med dig}}? — Det {{är lugnt}}. Du då? — Jo, det är helt okej."},
+        {"label": "3", "type": "blanks", "text": "— Tjena, hur {{är läget}}? — Det är inte så jättebra faktiskt. — Vad {{jobbigt}}! Hoppas det blir bättre!"},
+        {"label": "4", "type": "blanks", "text": "— Hej, {{hur mår}} du? — Sådär. Jag är förkyld. — Aj då. {{Krya på|krya på}} dig."},
+        {"label": "5", "type": "blanks", "text": "— Tja, hur är det? — Jo, det är {{fint|bra}}. Själv då? — {{Bara|bara}} bra, tack!", "note": "«Det är fint» / «Bara bra» — разговорные ответы «хорошо», «да всё хорошо»."}
+      ]
+    },
+    {
+      "id": "ob-2-16",
+      "title": "Övningsbok, упр. 2 (стр. 16): Prepositioner",
+      "task": "Skriv rätt preposition. Du kan använda samma preposition flera gånger.",
+      "taskRu": "Вставьте правильный предлог: av, efter, från, i, med, på, till. Один предлог можно использовать несколько раз.",
+      "parts": [
+        {"label": "1–4", "type": "blanks", "text": "Chantal kommer {{från}} Québec {{i}} Kanada. Hon är sambo {{med}} Filippa. De pratar svenska {{med}} varandra."},
+        {"label": "5–6", "type": "blanks", "text": "Chantal är intresserad {{av}} musik och lyssnar {{på}} svensk musik varje dag."},
+        {"label": "7–8", "type": "blanks", "text": "Chantal är kock och jobbar {{på}} en fransk restaurang {{i}} stan."},
+        {"label": "9–12", "type": "blanks", "text": "Hon trivs {{i}} Sverige men längtar {{efter}} familj och vänner ibland. De kommer {{till}} Sverige {{i}} vinter.", "note": "trivas i (где), längta efter (по кому), komma till (куда), i vinter — этой зимой."}
       ]
     }
   ]
