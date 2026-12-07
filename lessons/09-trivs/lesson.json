@@ -1,0 +1,26 @@
+{
+  "title": "Интересы и чувства",
+  "titleSv": "Jag trivs",
+  "date": "2026-12-07",
+  "summary": "Новые слова из списка: интересы, «скучать по», «нравиться», «знать», «вместе». Задания из рабочей тетради стр. 15–16 будут добавлены позже.",
+  "sources": [
+    {"label": "Preply: задание от преподавателя, 07.12.2026 (Övn s 15,16; слова)"},
+    {"label": "Rivstart A1+A2 Övningsbok (Natur & Kultur), стр. 15–16"},
+    {"label": "Список слов из домашнего задания"}
+  ],
+  "sections": [
+    {
+      "title": "Новые слова",
+      "note": "en sol уже есть в уроке 01-uttal.",
+      "words": [
+        {"sv": "intresserad av", "ru": "интересующийся (чем-то); увлекающийся", "pron": "интрэсэра́д ав", "hint": "Jag är intresserad av … — Я интересуюсь …", "ex": "Jag är intresserad av musik.", "exRu": "Я интересуюсь музыкой."},
+        {"sv": "att längta efter", "ru": "скучать по; тосковать по; с нетерпением ждать", "pron": "лэ́ŋта э́фтер", "hint": "jag längtar [лэ́ŋтар] efter", "ex": "Jag längtar efter sommaren.", "exRu": "Я жду не дождусь лета."},
+        {"sv": "mammas bil", "ru": "мамина машина", "pron": "ма́ммас биль", "hint": "-s = притяжательная форма: mamma → mammas (мамин)"},
+        {"sv": "att trivas", "ru": "нравиться (где-то); хорошо себя чувствовать; быть довольным", "pron": "три́вас", "hint": "jag trivs [тривс] — глагол на -s", "ex": "Jag trivs i Stockholm.", "exRu": "Мне нравится в Стокгольме."},
+        {"sv": "en kväll", "ru": "вечер", "pron": "квэлль", "hint": "i kväll — сегодня вечером", "ex": "Vi ses i kväll.", "exRu": "Увидимся сегодня вечером."},
+        {"sv": "att veta", "ru": "знать", "pron": "вэ́та", "hint": "jag vet [вэт]", "ex": "Jag vet inte.", "exRu": "Я не знаю."},
+        {"sv": "tillsammans", "ru": "вместе", "pron": "тильса́мманс", "ex": "Vi äter middag tillsammans.", "exRu": "Мы ужинаем вместе."}
+      ]
+    }
+  ]
+}
