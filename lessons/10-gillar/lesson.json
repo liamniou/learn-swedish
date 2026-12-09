@@ -1,0 +1,28 @@
+{
+  "title": "Что нравится и где живу",
+  "titleSv": "Jag gillar",
+  "date": "2026-12-09",
+  "summary": "Новые слова из списка: «нравиться», «видеть», «получать», «трудный», «почему», «квартира». Задание из рабочей тетради стр. 18 будет добавлено позже.",
+  "sources": [
+    {"label": "Preply: задание от преподавателя, 09.12.2026 (övn s 18; ord)"},
+    {"label": "Rivstart A1+A2 Övningsbok (Natur & Kultur), стр. 18"},
+    {"label": "Список слов из домашнего задания"}
+  ],
+  "sections": [
+    {
+      "title": "Новые слова",
+      "note": "här и ganska уже есть в уроке 01-uttal, att fråga — в уроке 03-yrken.",
+      "words": [
+        {"sv": "så", "ru": "так; настолько; поэтому", "pron": "со", "hint": "долгое å → [о]", "ex": "Det är så kallt i dag.", "exRu": "Сегодня так холодно."},
+        {"sv": "att gilla", "ru": "нравиться; любить", "pron": "йи́лла", "hint": "jag gillar [йи́ллар]; g перед i → [й]", "ex": "Jag gillar kaffe.", "exRu": "Я люблю кофе."},
+        {"sv": "en lägenhet", "ru": "квартира", "pron": "лэ́йенхет", "hint": "g перед e → [й]", "ex": "Vi bor i en liten lägenhet.", "exRu": "Мы живём в маленькой квартире."},
+        {"sv": "vi ses", "ru": "увидимся; до встречи", "pron": "ви сэс", "ex": "Hej då, vi ses i morgon!", "exRu": "Пока, увидимся завтра!"},
+        {"sv": "att se", "ru": "видеть", "pron": "сэ", "hint": "jag ser [сэр]", "ex": "Jag ser en bil.", "exRu": "Я вижу машину."},
+        {"sv": "hur går det med …?", "ru": "как обстоят дела с …?", "pron": "хюр гор дэ мэ", "hint": "det → [дэ], med → [мэ] в быстрой речи", "ex": "Hur går det med svenskan?", "exRu": "Как дела со шведским?"},
+        {"sv": "svår", "ru": "трудный; сложный", "pron": "свор", "hint": "svårt [сво(р)т] — трудно: Det är svårt.", "ex": "Svenska är inte så svårt.", "exRu": "Шведский не такой уж трудный."},
+        {"sv": "att få", "ru": "получать; мочь (иметь разрешение)", "pron": "фо", "hint": "jag får [фор]", "ex": "Får jag fråga en sak?", "exRu": "Можно задать вопрос?"},
+        {"sv": "varför", "ru": "почему", "pron": "ва́рфёр", "ex": "Varför är du trött?", "exRu": "Почему ты устал?"}
+      ]
+    }
+  ]
+}
