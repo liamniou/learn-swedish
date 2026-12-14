@@ -50,6 +50,7 @@ Processed so far (keep this table up to date when you add a lesson):
 | 02.12 | `учить слова, слушать трек 10 на стр 18` | `08-hur-mar-du` |
 | 07.12 | `Övn s 15,16`, `Слова` | `09-trivs` |
 | 09.12 | `övn s 18`, `ord` | `10-gillar` |
+| 14.12 | no Preply message; new words in the sheet | `11-ha-det-bra` |
 
 The user may also send homework directly in chat (words, screenshots). Treat that the same way.
 
