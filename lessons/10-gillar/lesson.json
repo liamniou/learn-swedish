@@ -2,7 +2,7 @@
   "title": "Что нравится и где живу",
   "titleSv": "Jag gillar",
   "date": "2026-12-09",
-  "summary": "Новые слова из списка: «нравиться», «видеть», «получать», «трудный», «почему», «квартира». Задание из рабочей тетради стр. 18 будет добавлено позже.",
+  "summary": "Новые слова из списка: «нравиться», «видеть», «получать», «трудный», «почему», «квартира». Упражнение из рабочей тетради (стр. 18): союзы men, och, så.",
   "sources": [
     {"label": "Preply: задание от преподавателя, 09.12.2026 (övn s 18; ord)"},
     {"label": "Rivstart A1+A2 Övningsbok (Natur & Kultur), стр. 18"},
@@ -22,6 +22,28 @@
         {"sv": "svår", "ru": "трудный; сложный", "pron": "свор", "hint": "svårt [сво(р)т] — трудно: Det är svårt.", "ex": "Svenska är inte så svårt.", "exRu": "Шведский не такой уж трудный."},
         {"sv": "att få", "ru": "получать; мочь (иметь разрешение)", "pron": "фо", "hint": "jag får [фор]", "ex": "Får jag fråga en sak?", "exRu": "Можно задать вопрос?"},
         {"sv": "varför", "ru": "почему", "pron": "ва́рфёр", "ex": "Varför är du trött?", "exRu": "Почему ты устал?"}
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ob-b-18",
+      "title": "Övningsbok, упр. B (стр. 18): Konjunktioner",
+      "task": "Skriv rätt konjunktion. Flera alternativ kan vara rätt.",
+      "taskRu": "Вставьте подходящий союз: men, och, så. Иногда подходят несколько вариантов.",
+      "parts": [
+        {"label": "1", "type": "blanks", "text": "Gustavo är jätteförkyld, {{så}} han jobbar inte i dag."},
+        {"label": "2", "type": "blanks", "text": "Yannis är läkare {{och}} jobbar på en vårdcentral."},
+        {"label": "3", "type": "blanks", "text": "Renate är inte gift, {{men}} hon har en sambo."},
+        {"label": "4", "type": "blanks", "text": "Ashraf är trött, {{så|och}} han dricker en kopp kaffe."},
+        {"label": "5", "type": "blanks", "text": "Rachel trivs i Sverige, {{men}} hon längtar efter sol och värme."},
+        {"label": "6", "type": "blanks", "text": "Yusuf pluggar ekonomi på universitetet {{och}} jobbar extra på ett gym."},
+        {"label": "7", "type": "blanks", "text": "Alina pratar inte spanska, {{men}} hon förstår lite."},
+        {"label": "8", "type": "blanks", "text": "Rita är frisör {{och}} jobbar på en salong på Storgatan."},
+        {"label": "9", "type": "blanks", "text": "Dominika mår inte bra, {{så|och}} hon går hem nu."},
+        {"label": "10", "type": "blanks", "text": "Anton läser texten, {{men}} han förstår inte allt."},
+        {"label": "11", "type": "blanks", "text": "Mei har prov i morgon, {{så}} hon måste plugga nu."},
+        {"label": "12", "type": "blanks", "text": "Det är jättekallt ute, {{så}} vi går inte ut.", "note": "och — «и», men — «но», så — «поэтому, так что». После så в таком предложении порядок слов прямой: så vi går (не «så går vi»)."}
       ]
     }
   ]
