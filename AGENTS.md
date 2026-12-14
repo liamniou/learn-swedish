@@ -2,7 +2,7 @@
 
 This repo is a Swedish learning portal with a Russian UI (flashcards, spaced repetition, quizzes, written book exercises). It runs on the home server eva00 and is deployed through `liamniou/gitops`. The learners are Russian speakers studying with **Rivstart A1+A2** (Textbok and Övningsbok).
 
-These instructions are written for an agent that works through **GitHub MCP, Google Sheets MCP, a browser (for reading homework on Preply) and its own credentials vault**: it can read and write files in GitHub repos, read GitHub Actions results and read Preply messages, but it has no shell and no access to eva00. Steps that need more than that are marked **🖥 host only**. Don't attempt them; tell the user they're pending.
+These instructions are written for an agent that works through **GitHub MCP, Google Sheets MCP, a browser (for reading homework on Preply) and its own credentials vault**: it can read and write files in GitHub repos, read GitHub Actions results and read Preply messages, and it has a shell on eva00 (the **Shell (EVA-00)** MCP, `shell_exec`), so it can read files under `/home/lestar` such as the Rivstart book PDFs. Steps marked **🖥 host only** change server state (audio mapping, users); do them only if the user asks, otherwise tell the user they're pending.
 
 ## Hard rules
 
@@ -34,7 +34,7 @@ Homework comes from the tutor, **Eleonora K.**, as direct messages on Preply: ht
    | `читать` + an image | a reading text or word list |
 
 5. **Attached images** (worksheets, word lists) are on the message as `preply.com/files/<id>`. Open each one and read it. Never commit the image itself.
-6. **Book pages** are not in Preply or the repo. If you can't see the page, ask the user for a screenshot of that page.
+6. **Book pages** are not in Preply or the repo. Read them from the PDFs on eva00 in `/home/lestar/_volumes/learn-swedish/data/books` (`textbok a1-a2.pdf`, `övningsbok a1-a2.pdf`; file names may be Unicode-normalized, so match them with a glob) through the EVA-00 shell, e.g. `pdftotext -layout -f <pdfpage> -l <pdfpage> <file> -`. The printed page number can differ from the PDF page index, so check the page number in the extracted text. Retype the exercise in the lesson; never commit the PDFs, page images or extracted dumps. Ask the user for a photo of the page **only if** the page can't be found or read there.
 
 Processed so far (keep this table up to date when you add a lesson):
 
@@ -108,7 +108,7 @@ Pushing to `main` runs the **Build and publish image** workflow. Check it with G
 
 ### 8. Deploy
 
-In `liamniou/gitops`, file `eva00/learn-swedish/compose.yaml`, replace the `image:` value with that `IMAGE_REF` (tag **and** digest). Change nothing else. Commit to `main` with the message `learn-swedish: <tag>`. doco-cd on eva00 redeploys within about a minute. You can't reach the server; a green build plus the gitops commit is enough.
+In `liamniou/gitops`, file `eva00/learn-swedish/compose.yaml`, replace the `image:` value with that `IMAGE_REF` (tag **and** digest). Change nothing else. Commit to `main` with the message `learn-swedish: <tag>`. doco-cd on eva00 redeploys within about a minute. A green build plus the gitops commit is enough.
 
 ### 9. Report to the user (in Russian, briefly)
 
