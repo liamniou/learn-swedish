@@ -1,0 +1,51 @@
+{
+  "title": "En или ett? Подсказки по окончанию",
+  "titleSv": "En eller ett?",
+  "date": "2026-12-15",
+  "summary": "Таблица от преподавателя: по окончанию слова часто можно угадать род (en или ett).",
+  "notes": "notes.html",
+  "sources": [
+    {"label": "Preply: задание от преподавателя, 15.12.2026 (таблица en_eller_ett)"}
+  ],
+  "sections": [
+    {
+      "title": "Примеры из таблицы",
+      "note": "en situation — уже есть в уроке 01-uttal.",
+      "words": [
+        {"sv": "en barndom", "ru": "детство", "pron": "ба́(р)ндом", "hint": "-dom → en"},
+        {"sv": "en storlek", "ru": "размер", "pron": "сту́рлек", "hint": "-lek → en"},
+        {"sv": "en tidning", "ru": "газета", "pron": "ти́днинŋ", "hint": "-ing → en"},
+        {"sv": "en rörelse", "ru": "движение", "pron": "рё́рэльсе", "hint": "-else → en"},
+        {"sv": "en humor", "ru": "юмор", "pron": "хюмо́р", "hint": "-or → en"},
+        {"sv": "en frihet", "ru": "свобода", "pron": "фри́хет", "hint": "-het → en"},
+        {"sv": "en promenad", "ru": "прогулка", "pron": "промена́д", "hint": "-ad → en"},
+        {"sv": "ett bageri", "ru": "пекарня", "pron": "багери́", "hint": "-eri → ett"},
+        {"sv": "ett museum", "ru": "музей", "pron": "мюсе́ум", "hint": "-um → ett"},
+        {"sv": "ett gymnasium", "ru": "гимназия (старшая школа)", "pron": "йюмна́сиум", "hint": "-ium → ett; g перед y → [й]"},
+        {"sv": "ett dokument", "ru": "документ", "pron": "докюме́нт", "hint": "-ment → ett"}
+      ]
+    }
+  ],
+  "drills": [
+    {
+      "id": "en-eller-ett",
+      "title": "En или ett?",
+      "items": [
+        {"word": "flicka", "focus": "a", "answer": "en", "options": ["en", "ett"], "why": "-a → en"},
+        {"word": "barndom", "focus": "dom", "answer": "en", "options": ["en", "ett"], "why": "-dom → en"},
+        {"word": "storlek", "focus": "lek", "answer": "en", "options": ["en", "ett"], "why": "-lek → en"},
+        {"word": "tidning", "focus": "ing", "answer": "en", "options": ["en", "ett"], "why": "-ing → en"},
+        {"word": "rörelse", "focus": "else", "answer": "en", "options": ["en", "ett"], "why": "-else → en"},
+        {"word": "humor", "focus": "or", "answer": "en", "options": ["en", "ett"], "why": "-or → en"},
+        {"word": "frihet", "focus": "het", "answer": "en", "options": ["en", "ett"], "why": "-het → en"},
+        {"word": "situation", "focus": "ion", "answer": "en", "options": ["en", "ett"], "why": "-ion → en"},
+        {"word": "promenad", "focus": "ad", "answer": "en", "options": ["en", "ett"], "why": "-ad → en"},
+        {"word": "lärare", "focus": "are", "answer": "en", "options": ["en", "ett"], "why": "-are → en"},
+        {"word": "bageri", "focus": "eri", "answer": "ett", "options": ["en", "ett"], "why": "-eri → ett"},
+        {"word": "museum", "focus": "um", "answer": "ett", "options": ["en", "ett"], "why": "-um → ett"},
+        {"word": "gymnasium", "focus": "ium", "answer": "ett", "options": ["en", "ett"], "why": "-ium → ett"},
+        {"word": "dokument", "focus": "ment", "answer": "ett", "options": ["en", "ett"], "why": "-ment → ett"}
+      ]
+    }
+  ]
+}
