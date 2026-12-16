@@ -403,7 +403,7 @@ function home() {
 
     <section class="modes">
       <a class="mode" href="#/cards"><div class="icon">🃏</div><b>Карточки</b><span>Свободный просмотр слов</span></a>
-      <a class="mode" href="#/quiz"><div class="icon">✅</div><b>Тест</b><span>Выберите правильный перевод</span></a>
+      <a class="mode" href="#/quiz"><div class="icon">✅</div><b>Тест</b><span>Напишите перевод: RU → SV, SV → RU или вперемешку</span></a>
       <a class="mode" href="#/type"><div class="icon">⌨️</div><b>Написание</b><span>Напишите слово по-шведски</span></a>
     </section>
 
@@ -690,27 +690,129 @@ function runChoice({ items, restart, title, root = app, onFinish }) {
   ask();
 }
 
-function quizPage() {
+// Typed test in either direction (or mixed). Answers are checked leniently: case, punctuation,
+// extra spaces, en/ett/att and ё/е are ignored, and any variant split by / , ; or in (…) counts.
+const QUIZ_DIRS = { 'ru-sv': 'RU → SV', 'sv-ru': 'SV → RU', mix: 'Вперемешку' };
+
+function answerVariants(target) {
+  const out = new Set([target]);
+  const noParens = target.replace(/\([^)]*\)/g, ' ');
+  out.add(noParens);
+  for (const m of target.matchAll(/\(([^)]*)\)/g)) out.add(m[1]);
+  for (const s of [target, noParens]) s.split(/[\/,;]/).forEach(x => out.add(x));
+  return [...out].map(s => s.trim()).filter(s => core(s));
+}
+
+const foldRu = s => s.replace(/ё/g, 'е');
+
+function checkLenient(input, target) {
+  const vs = answerVariants(target);
+  const parts = input.split(/[\/,;]/).map(s => s.trim()).filter(Boolean);
+  if (!parts.length) return { status: 'bad', msg: 'Правильно:' };
+  let best = null;
+  for (const inp of parts) {
+    for (const v of vs) {
+      const r = checkTyped(foldRu(inp), foldRu(v));
+      if (r.status === 'ok') return { status: 'ok', msg: 'Верно!' };
+      if (r.status === 'almost' && !best) best = r;
+    }
+  }
+  return best || { status: 'bad', msg: 'Правильно:' };
+}
+
+function quizPick() {
+  app.innerHTML = `<div class="session"><div class="panel">
+      <h2 style="margin-top:0">Тест: напишите перевод</h2>
+      <p class="muted">Выберите направление. Ответ нужно напечатать; регистр, en/ett/att и знаки препинания не важны, подойдёт любой из вариантов перевода.</p>
+      <div class="row">${Object.entries(QUIZ_DIRS).map(([d, t]) => `<a class="btn ${d === settings.quizDir ? 'primary' : ''} big" href="#/quiz/${d}">${t}</a>`).join('')}</div>
+    </div></div>`;
+}
+
+function quizPage(dirArg) {
+  if (!QUIZ_DIRS[dirArg]) return quizPick();
+  if (settings.quizDir !== dirArg) { settings.quizDir = dirArg; saveSettings(); }
   const p = pool();
-  if (p.length < 4) return emptyState('📭', 'Мало слов', 'Для теста нужно минимум 4 слова.');
-  const items = shuffle(p).slice(0, SESSION_SIZE).map(c => {
-    const answer = back(c);
-    const others = shuffle(p.filter(x => back(x) !== answer));
-    const same = others.filter(x => kind(x) === kind(c));
-    const picks = [...new Set([...same, ...others].map(back))].slice(0, 3);
-    return {
-      label: svFirst() ? 'Выберите перевод' : 'Как сказать по-шведски?',
-      lang: svFirst() ? 'sv' : '',
-      promptHTML: esc(front(c)),
-      sub: svFirst() && c.pron ? `[${c.pron}]` : '',
-      options: shuffle([answer, ...picks]),
-      answer,
-      explainHTML: `<div><b lang="sv">${esc(c.sv)}</b>${pronInline(c)}</div>${c.hint ? `<div class="small">🗣 ${esc(c.hint)}</div>` : ''}${exampleHTML(c)}`,
-      reviewHTML: `<b lang="sv">${esc(c.sv)}</b>${pronInline(c)} — ${esc(c.ru)}`,
-      onAnswer: ok => practice(c, ok),
+  if (!p.length) return emptyState('📭', 'Нет слов', 'Выберите другой урок.');
+  const items = shuffle(p).slice(0, SESSION_SIZE).map(c => ({ c, dir: dirArg === 'mix' ? (Math.random() < .5 ? 'ru-sv' : 'sv-ru') : dirArg }));
+  let i = 0, score = 0;
+  const wrong = [];
+
+  const ask = () => {
+    if (i >= items.length) return finish();
+    const { c, dir } = items[i];
+    const toSv = dir === 'ru-sv';
+    const target = toSv ? c.sv : c.ru;
+    let checked = false;
+    app.innerHTML = `<div class="session">
+      <div class="session-head"><span>${i + 1} / ${items.length}</span>${bar(i, items.length)}<span>✓ ${score}</span></div>
+      <div class="q-card">
+        <div class="q-label muted">${toSv ? 'Напишите по-шведски' : 'Напишите перевод на русский'} · ${QUIZ_DIRS[dir]}</div>
+        <div class="q-prompt" ${toSv ? '' : 'lang="sv"'}>${esc(toSv ? c.ru : c.sv)}</div>
+        ${!toSv && c.pron ? `<div class="q-sub">[${esc(c.pron)}]</div>` : ''}
+      </div>
+      <div class="type-input">
+        <input type="text" id="answer" ${toSv ? 'lang="sv"' : 'lang="ru"'} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${toSv ? 'på svenska…' : 'по-русски…'}">
+        <div class="row">
+          ${toSv ? `<div class="letters">${['å', 'ä', 'ö'].map(ch => `<button type="button" data-ch="${ch}">${ch}</button>`).join('')}</div>` : ''}
+          <span class="spacer"></span>
+          <button class="btn" id="skip">Не знаю</button>
+          <button class="btn primary" id="check">Проверить</button>
+        </div>
+      </div>
+      <div id="fb"></div>
+      <div class="kbd-help">Enter — проверить / дальше</div>
+    </div>`;
+    const input = $('#answer');
+    input.focus();
+    $$('.letters button').forEach(b => {
+      b.onmousedown = e => e.preventDefault();
+      b.onclick = () => {
+        const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? s;
+        input.value = input.value.slice(0, s) + b.dataset.ch + input.value.slice(e);
+        input.setSelectionRange(s + 1, s + 1);
+        input.focus();
+      };
+    });
+    const check = (giveUp = false) => {
+      if (checked) return next();
+      checked = true;
+      const r = giveUp ? { status: 'bad', msg: 'Правильно:' } : checkLenient(input.value, target);
+      if (r.status === 'ok') score++; else wrong.push(c);
+      if (r.status !== 'almost') practice(c, r.status === 'ok', dir);
+      input.readOnly = true;
+      $('#fb').innerHTML = `<div class="feedback ${r.status}">
+          <div><b class="${r.status === 'ok' ? 'good-t' : r.status === 'almost' ? 'almost-t' : 'bad-t'}">${esc(r.msg)}</b> <b ${toSv ? 'lang="sv"' : ''}>${esc(target)}</b>${toSv ? pronInline(c) : ''}</div>
+          ${toSv ? '' : `<div><b lang="sv">${esc(c.sv)}</b>${pronInline(c)}</div>`}
+          ${c.hint ? `<div class="small">🗣 ${esc(c.hint)}</div>` : ''}
+          ${exampleHTML(c)}
+        </div>`;
+      $('#check').textContent = 'Дальше →';
+      $('#skip').hidden = true;
     };
-  });
-  runChoice({ items, restart: quizPage });
+    const next = () => { i++; ask(); };
+    $('#check').onclick = () => check();
+    $('#skip').onclick = () => check(true);
+    input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
+    onKey = e => { if (checked && e.key === 'Enter') next(); };
+  };
+
+  const finish = () => {
+    onKey = null;
+    const pct = Math.round(score / items.length * 100);
+    app.innerHTML = `<div class="session"><div class="panel result">
+      <div class="big-emoji">${pct >= 90 ? '🏆' : pct >= 60 ? '👍' : '💪'}</div>
+      <div class="score">${score} / ${items.length}</div>
+      <div class="muted">${pct}% правильных ответов · ${QUIZ_DIRS[dirArg]}</div>
+      ${wrong.length ? `<div class="mistakes"><b>Ошибки:</b><ul>${wrong.map(c => `<li><b lang="sv">${esc(c.sv)}</b>${pronInline(c)} — ${esc(c.ru)}</li>`).join('')}</ul></div>` : ''}
+      <div class="row center" style="margin-top:16px">
+        <button class="btn primary" id="again">Ещё раз</button>
+        <a class="btn" href="#/quiz">Другое направление</a>
+        <a class="btn" href="#/">На главную</a>
+      </div>
+    </div></div>`;
+    $('#again').onclick = () => quizPage(dirArg);
+  };
+  ask();
 }
 
 function drillPage(id, idx) {
