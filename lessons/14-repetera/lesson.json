@@ -1,0 +1,91 @@
+{
+  "title": "Повторение: главы 1–2",
+  "titleSv": "Repetera",
+  "date": "2026-12-21",
+  "summary": "Повторение из рабочей тетради (стр. 24–25): артикли, определённая форма, предлоги, порядок слов. Плюс новые слова: вещи в сумке и вежливые фразы.",
+  "sources": [
+    {"label": "Preply: задание от преподавателя, 21.12.2026 (övn s 24,25; ord)"},
+    {"label": "Rivstart A1+A2 Övningsbok (Natur & Kultur), стр. 24–25"},
+    {"label": "Список слов из домашнего задания"}
+  ],
+  "sections": [
+    {
+      "title": "Вещи",
+      "note": "ett äpple, en bok, ett universitet, ett jobb, ett barn, en jacka, en fråga, en tidning — уже есть в прошлых уроках.",
+      "words": [
+        {"sv": "en väska", "ru": "сумка", "pron": "вэ́ска", "hint": "-a → en; väskan", "ex": "Min väska är tung.", "exRu": "Моя сумка тяжёлая."},
+        {"sv": "en mobil", "ru": "мобильный телефон", "pron": "моби́ль", "hint": "mobilen", "ex": "Var är min mobil?", "exRu": "Где мой телефон?"},
+        {"sv": "ett pass", "ru": "паспорт", "pron": "пасс", "hint": "passet"},
+        {"sv": "en dator", "ru": "компьютер", "pron": "да́тор", "hint": "-or → en; datorn (только -n)"},
+        {"sv": "en penna", "ru": "ручка", "pron": "пе́нна", "hint": "pennan"},
+        {"sv": "en plånbok", "ru": "кошелёк", "pron": "пло́нбук", "hint": "plånboken"},
+        {"sv": "en banan", "ru": "банан", "pron": "бана́н", "hint": "bananen"},
+        {"sv": "en tröja", "ru": "кофта, свитер", "pron": "трё́йа", "hint": "tröjan"},
+        {"sv": "en mössa", "ru": "шапка", "pron": "мё́сса", "hint": "mössan"},
+        {"sv": "en sak", "ru": "вещь, предмет, дело", "pron": "сак", "hint": "saken"},
+        {"sv": "glasögon", "ru": "очки", "pron": "гла́сёгон", "hint": "мн. ч.: ett par glasögon — очки (одни)"},
+        {"sv": "pengar", "ru": "деньги", "pron": "пе́ŋар", "hint": "всегда мн. ч.: pengarna — эти деньги"},
+        {"sv": "skor", "ru": "обувь, туфли", "pron": "скур", "hint": "мн. ч. от en sko"},
+        {"sv": "en borste", "ru": "щётка", "pron": "бо́ште", "hint": "rs → [ш]; borsten"},
+        {"sv": "en handduk", "ru": "полотенце", "pron": "ха́ндюк", "hint": "handduken"},
+        {"sv": "en tvål", "ru": "мыло", "pron": "твол", "hint": "tvålen"},
+        {"sv": "folk", "ru": "люди, народ", "pron": "фольк", "hint": "Det är mycket folk här. — Здесь много народу."}
+      ]
+    },
+    {
+      "title": "Фразы и слова",
+      "words": [
+        {"sv": "ursäkta", "ru": "извините, простите (привлечь внимание)", "pron": "ю́шэкта", "hint": "rs → [ш]", "ex": "Ursäkta, var är stationen?", "exRu": "Извините, где вокзал?"},
+        {"sv": "förlåt", "ru": "прости, простите (извиниться)", "pron": "фё(р)ло́т", "hint": "rl → (р)"},
+        {"sv": "det var så lite", "ru": "не за что", "pron": "де вар со ли́те", "hint": "ответ на tack"},
+        {"sv": "javisst", "ru": "конечно, разумеется", "pron": "йави́сст"},
+        {"sv": "ta hand om dig!", "ru": "береги себя!", "pron": "та ханд ом дей"},
+        {"sv": "när", "ru": "когда", "pron": "нэр", "ex": "När börjar kursen?", "exRu": "Когда начинается курс?"},
+        {"sv": "gå hem", "ru": "идти домой", "pron": "го хем", "ex": "Jag är trött, jag går hem nu.", "exRu": "Я устал, я иду домой."}
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ovn-s24-9",
+      "title": "Övningsbok, упр. 9 (стр. 24): Repetera kapitlet",
+      "task": "Markera ett eller flera korrekta alternativ.",
+      "taskRu": "Отметь один или несколько правильных вариантов.",
+      "parts": [
+        {"label": "1", "type": "check", "options": ["Jag har en katt och en hund. Katten heter Sixten.", "Jag har en katt och en hund. Kattet heter Sixten.", "Jag har ett katt och en hund. Katten heter Sixten.", "Jag har en katt och ett hund. Hunden heter Alfons."], "answer": ["Jag har en katt och en hund. Katten heter Sixten."], "note": "en katt → katten, en hund."},
+        {"label": "2", "type": "check", "options": ["Mirja har en par solglasögon i väskan.", "Laila har ett anteckningsblock i väskan.", "Ismail har en plånbok i väskan.", "Juan har en handduk i väskan."], "answer": ["Laila har ett anteckningsblock i väskan.", "Ismail har en plånbok i väskan.", "Juan har en handduk i väskan."], "note": "Правильно: ett par solglasögon."},
+        {"label": "3", "type": "check", "options": ["Kommer du från Chile men Peru?", "Kommer du från Chile så Peru?", "Kommer du från Chile eller Peru?"], "answer": ["Kommer du från Chile eller Peru?"], "note": "eller — «или»."},
+        {"label": "4", "type": "check", "options": ["Hej, hur är du?", "Hej, hur är läget?", "Hej, hur mår du?", "Hej, hur är det?"], "answer": ["Hej, hur är läget?", "Hej, hur mår du?", "Hej, hur är det?"]},
+        {"label": "5", "type": "check", "options": ["Lily är intresserad av filosofi.", "Lily är intresserad i filosofi.", "Lily är intresserad på filosofi.", "Lily är intresserad om filosofi."], "answer": ["Lily är intresserad av filosofi."], "note": "intresserad av"},
+        {"label": "6", "type": "check", "options": ["Jag är sjuk eller jag går hem nu.", "Jag är sjuk så jag går hem nu.", "Jag är sjuk och går hem nu.", "Jag går hem nu eller jag är sjuk."], "answer": ["Jag är sjuk så jag går hem nu.", "Jag är sjuk och går hem nu."], "note": "så — «поэтому», och — «и». eller («или») здесь не подходит."},
+        {"label": "7", "type": "check", "options": ["John har en flickvän. Hon heter Elsa.", "John har flickvännen. Hon heter Elsa.", "John har en flickvännen. Hon heter Elsa."], "answer": ["John har en flickvän. Hon heter Elsa."], "note": "Первое упоминание → en flickvän."},
+        {"label": "8", "type": "check", "options": ["Ludmila lyssnar på radio. Programet heter Svenska för alla.", "Ludmila lyssnar på radio. Programmet heter Svenska för alla.", "Ludmila lyssnar på radio. Ett programmet heter Svenska för alla."], "answer": ["Ludmila lyssnar på radio. Programmet heter Svenska för alla."], "note": "program → programmet (m удваивается)."},
+        {"label": "9", "type": "check", "options": ["Hej då! Vi ses på kursen!", "Hej då! Vi ser på kursen!", "Hej då! Vi ses i kursen!"], "answer": ["Hej då! Vi ses på kursen!"], "note": "vi ses — увидимся; på kursen."},
+        {"label": "10", "type": "check", "options": ["Josh är pensionär så han jobbar inte.", "Josh är pensionär men han jobbar inte.", "Josh är pensionär men han jobbar på ett kafé ibland.", "Josh är pensionär eller han jobbar inte."], "answer": ["Josh är pensionär så han jobbar inte.", "Josh är pensionär men han jobbar på ett kafé ibland."], "note": "Пенсионер → поэтому не работает (så); men — когда есть противопоставление."}
+      ]
+    },
+    {
+      "id": "ovn-s25-10",
+      "title": "Övningsbok, упр. 10 (стр. 25): Repetera allt",
+      "task": "Markera ett eller flera korrekta alternativ.",
+      "taskRu": "Отметь один или несколько правильных вариантов.",
+      "parts": [
+        {"label": "1", "type": "check", "options": ["Varför bor du i Sverige?", "Var bor du?", "Vad bor du?", "Varifrån bor du?"], "answer": ["Varför bor du i Sverige?", "Var bor du?"]},
+        {"label": "2", "type": "check", "options": ["Zaira inte pratar tyska.", "Zaira pratar inte tyska.", "Zaira pratar tyska inte.", "Zaira inte tyska pratar."], "answer": ["Zaira pratar inte tyska."], "note": "inte стоит после глагола."},
+        {"label": "3", "type": "check", "options": ["Läs texten på sidan 12.", "Läs text på sida 12.", "Läs texten på en sida 12.", "Läs texten i sidan 12."], "answer": ["Läs texten på sidan 12."]},
+        {"label": "4", "type": "check", "options": ["Hej då! Det var roligt att träffar!", "Hej då! Hoppar att vi ses snart igen!", "Hej då! Det var roligt att träffas!", "Hej då! Hoppas att vi ses snart igen!"], "answer": ["Hej då! Det var roligt att träffas!", "Hej då! Hoppas att vi ses snart igen!"], "note": "att träffas, hoppas (не hoppar — «прыгает»)."},
+        {"label": "5", "type": "check", "options": ["Heidi är gift till Jonathan.", "Heidi är gift med Jonathan.", "Heidi är gift på Jonathan."], "answer": ["Heidi är gift med Jonathan."]},
+        {"label": "6", "type": "check", "options": ["Vincent pluggar till läkare.", "Vincent läser till läkare.", "Vincent läser läkare.", "Vincent pluggar medicin."], "answer": ["Vincent pluggar till läkare.", "Vincent läser till läkare.", "Vincent pluggar medicin."], "note": "läsa/plugga till + профессия."},
+        {"label": "7", "type": "check", "options": ["Amy kommer på Sverige i sommar.", "Amy kommer till Sverige på sommar.", "Amy kommer till Sverige i sommar."], "answer": ["Amy kommer till Sverige i sommar."]},
+        {"label": "8", "type": "check", "options": ["Varför talar du för språk?", "Varför läser du svenska?", "Vad talar du för språk?", "Vad läser du svenska?"], "answer": ["Varför läser du svenska?", "Vad talar du för språk?"]},
+        {"label": "9", "type": "check", "options": ["Trivs du i Sverige?", "Trivs du efter familjen?", "Längtar du efter familjen?", "Längtar du på familjen?"], "answer": ["Trivs du i Sverige?", "Längtar du efter familjen?"], "note": "längta efter — скучать по."},
+        {"label": "10", "type": "check", "options": ["Russell har ett deo, en apelsin och ett surfplatta i väskan.", "Russell har ett deo, ett apelsin och en surfplatta i väskan.", "Russell har en deo, en apelsin och en surfplatta i väskan."], "answer": ["Russell har en deo, en apelsin och en surfplatta i väskan."], "note": "en apelsin, en surfplatta (-a → en). Ответ выведен, проверь по книге."},
+        {"label": "11", "type": "check", "options": ["Vi har mycket läxor på kursen eller jag pluggar varje dag.", "Vi har mycket läxor på kursen så jag pluggar varje dag.", "Vi har mycket läxor på kursen och jag pluggar varje dag."], "answer": ["Vi har mycket läxor på kursen så jag pluggar varje dag.", "Vi har mycket läxor på kursen och jag pluggar varje dag."]},
+        {"label": "12", "type": "check", "options": ["Caroline kommer från England. Hon pratar engelska.", "Caroline kommer från England. Han pratar engelska.", "Caroline och jag är sambo. Vi bor i Linköping.", "Caroline och jag är sambo. De bor i Linköping."], "answer": ["Caroline kommer från England. Hon pratar engelska.", "Caroline och jag är sambo. Vi bor i Linköping."]},
+        {"label": "13", "type": "check", "options": ["Xavier jobbar på en startup.", "Xavier söker jobb på en startup.", "Xavier trivs i jobbet.", "Xavier trivs på jobbet."], "answer": ["Xavier jobbar på en startup.", "Xavier söker jobb på en startup.", "Xavier trivs på jobbet."], "note": "Обычно говорят trivs på jobbet. Ответ выведен, проверь по книге."},
+        {"label": "14", "type": "check", "options": ["Ursäkta, hur man säger ”cat” på svenska?", "Ursäkta, hur säger man ”cat” på svenska?", "Ursäkta, hur säger man ”cat” i svenska?"], "answer": ["Ursäkta, hur säger man ”cat” på svenska?"], "note": "В вопросе глагол перед подлежащим; på svenska."},
+        {"label": "15", "type": "check", "options": ["Ursäkta, jag inte förstår. Vad betyder pluggar?", "Ursäkta, jag förstår inte. Vad pluggar betyder?", "Ursäkta, jag förstår inte. Vad betyder pluggar?"], "answer": ["Ursäkta, jag förstår inte. Vad betyder pluggar?"]}
+      ]
+    }
+  ]
+}
