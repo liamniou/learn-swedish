@@ -50,19 +50,19 @@
       "id": "ob-6-21",
       "title": "Övningsbok, упр. 6 (стр. 21): obestämd eller bestämd form?",
       "task": "Ringa in rätt form av substantiven.",
-      "taskRu": "Выберите правильную форму существительного: неопределённую (новая информация) или определённую (уже знакомое).",
+      "taskRu": "Выберите форму по контексту диалога. Неопределённая (en/ett): информация новая, упоминается впервые. Определённая (-en/-et): о предмете уже говорили, или слушающий и так знает, о чём речь (пример: — Vad har du i väskan?).",
       "parts": [
-        {"label": "1", "type": "check", "prompt": "— Michail, är du gift? — Nej, men jag har …", "options": ["en flickvän", "flickvännen"], "answer": ["en flickvän"], "note": "Новая информация → неопределённая форма."},
-        {"label": "2a", "type": "check", "prompt": "— Jag har en son och en dotter. — Jaha, vad kul! Vad heter …?", "options": ["en son", "sonen"], "answer": ["sonen"], "note": "О сыне уже говорили → определённая форма."},
-        {"label": "2b", "type": "check", "prompt": "Och …?", "options": ["en dotter", "dottern"], "answer": ["dottern"]},
-        {"label": "3", "type": "check", "prompt": "— Kommer du på …? — Ja!", "options": ["en fest", "festen"], "answer": ["festen"], "note": "Оба знают, о каком празднике речь."},
-        {"label": "4", "type": "check", "prompt": "— Var bor ni? — Vi bor i … i norra Sverige. I Umeå.", "options": ["en stad", "staden"], "answer": ["en stad"], "note": "Город упоминается впервые."},
-        {"label": "5", "type": "check", "prompt": "— Förstår ni? — Nja, jag har …", "options": ["en fråga", "frågan"], "answer": ["en fråga"]},
-        {"label": "6", "type": "check", "prompt": "— Vad har du i väskan? — En mössa och en bok. … heter Rivstart.", "options": ["En bok", "Boken"], "answer": ["Boken"], "note": "Книгу уже упомянули."},
-        {"label": "7", "type": "check", "prompt": "— Har du barn? — Nej, men jag har … Han heter Zorro.", "options": ["en hund", "hunden"], "answer": ["en hund"]},
-        {"label": "8", "type": "check", "prompt": "— Kan du stänga …? — Absolut.", "options": ["en dörr", "dörren"], "answer": ["dörren"], "note": "Понятно, какую дверь."},
-        {"label": "9", "type": "check", "prompt": "— Pluggar du på universitetet? — Ja, och jag har … på en restaurang.", "options": ["ett extrajobb", "extrajobbet"], "answer": ["ett extrajobb"]},
-        {"label": "10", "type": "check", "prompt": "— Hej då, Judit! — Hej då! Vi ses på … i morgon.", "options": ["jobb", "jobbet"], "answer": ["jobbet"], "note": "Ответ выведен по смыслу; точный текст строки в книге плохо читается."}
+        {"label": "1", "type": "check", "prompt": "— Michail, är du gift?\n— Nej, men jag har …", "options": ["en flickvän", "flickvännen"], "answer": ["en flickvän"], "note": "Новая информация (первое упоминание) → неопределённая форма."},
+        {"label": "2a", "type": "check", "prompt": "— Jag har en son och en dotter.\n— Jaha, vad kul! Vad heter …?", "options": ["en son", "sonen"], "answer": ["sonen"], "note": "О сыне уже говорили → определённая форма."},
+        {"label": "2b", "type": "check", "prompt": "(samma dialog) … Och …?", "options": ["en dotter", "dottern"], "answer": ["dottern"], "note": "Дочь уже упомянута → определённая форма."},
+        {"label": "3", "type": "check", "prompt": "— Kommer du på …?\n— Ja!", "options": ["en fest", "festen"], "answer": ["festen"], "note": "Оба знают, о каком празднике речь."},
+        {"label": "4", "type": "check", "prompt": "— Var bor ni?\n— Vi bor i … i norra Sverige. I Umeå.", "options": ["en stad", "staden"], "answer": ["en stad"], "note": "Город упоминается впервые."},
+        {"label": "5", "type": "check", "prompt": "— Förstår ni?\n— Nja, jag har …", "options": ["en fråga", "frågan"], "answer": ["en fråga"], "note": "Вопрос упоминается впервые → неопределённая форма."},
+        {"label": "6", "type": "check", "prompt": "— Vad har du i väskan?\n— En mössa och en bok. … heter Rivstart.", "options": ["En bok", "Boken"], "answer": ["Boken"], "note": "Книгу уже упомянули."},
+        {"label": "7", "type": "check", "prompt": "— Har du barn?\n— Nej, men jag har … Han heter Zorro.", "options": ["en hund", "hunden"], "answer": ["en hund"], "note": "Собака упоминается впервые → неопределённая форма."},
+        {"label": "8", "type": "check", "prompt": "— Kan du stänga …?\n— Absolut.", "options": ["en dörr", "dörren"], "answer": ["dörren"], "note": "Понятно, какую дверь."},
+        {"label": "9", "type": "check", "prompt": "— Pluggar du på universitetet?\n— Ja, och jag har … på en restaurang.", "options": ["ett extrajobb", "extrajobbet"], "answer": ["ett extrajobb"], "note": "Подработка упоминается впервые → неопределённая форма."},
+        {"label": "10", "type": "check", "prompt": "— Hej då, Judit!\n— Hej då! Vi ses på … i morgon.", "options": ["ett jobb", "jobbet"], "answer": ["jobbet"], "note": "Оба знают, о какой работе речь → определённая форма."}
       ]
     },
     {

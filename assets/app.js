@@ -1121,6 +1121,7 @@ function partHTML(part, i, value, mark, locked) {
     const picked = new Set(value || []);
     return `<div class="ws-part ws-check${mark ? (mark.ok ? ' ok' : ' bad') : ''}">
       ${part.label ? `<div class="ws-label">${esc(part.label)}</div>` : ''}
+      ${part.prompt ? `<div class="ws-prompt ws-check-prompt" lang="sv">${esc(part.prompt).replace(/\n/g, '<br>')}</div>` : ''}
       ${part.options.map((o, k) => `<label class="ws-opt ${mark?.opts?.[k] || ''}" lang="sv">
         <input type="checkbox" data-part="${i}" value="${esc(o)}" ${picked.has(o) ? 'checked' : ''} ${dis}>
         <span>${esc(o)}</span></label>`).join('')}

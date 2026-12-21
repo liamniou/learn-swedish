@@ -378,3 +378,4 @@ body.locked .nav, body.locked .filters { display: none; }
 }
 .pin-pad button:hover:not(:disabled) { background: var(--soft); }
 .pin-pad button:disabled { opacity: .5; }
+.ws-check-prompt { grid-column: 1 / -1; line-height: 1.5; }
