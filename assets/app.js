@@ -407,6 +407,8 @@ function home() {
       <a class="mode" href="#/type"><div class="icon">⌨️</div><b>Написание</b><span>Напишите слово по-шведски</span></a>
     </section>
 
+    ${grammarSectionHTML()}
+
     <h2>Уроки</h2>
     <div class="lessons">
       ${recent.map(l => {
@@ -850,6 +852,138 @@ function drillPage(id, idx) {
   runChoice({ items, restart: () => drillPage(id, idx), root: $('#quiz'), onFinish });
 }
 
+// ---------- Grammar training ----------
+// Drills built from every "en/ett + noun" word in the lessons: guess the article, and build the
+// definite singular form. Each answer shows the rule that applies.
+
+const GENDER_SUFFIXES = [
+  ['ett', 'ment'], ['ett', 'ium'], ['ett', 'eri'], ['ett', 'um'],
+  ['en', 'else'], ['en', 'ion'], ['en', 'dom'], ['en', 'lek'], ['en', 'ing'], ['en', 'het'], ['en', 'are'], ['en', 'ad'], ['en', 'or'], ['en', 'a'],
+];
+// Definite forms the simple rules can't produce. null = skip in the endings drill.
+const DEF_OVERRIDES = {
+  man: ['mannen', 'double'], vän: ['vännen', 'double'], flickvän: ['flickvännen', 'double'], program: ['programmet', 'double'],
+  museum: ['museet', 'um'], gymnasium: ['gymnasiet', 'um'], centrum: null, zoo: null,
+};
+const DEF_RULES = {
+  cons: g => `Кончается на согласный: ${g}-слова получают <b>-${g === 'en' ? 'en' : 'et'}</b>.`,
+  vowel: g => `Кончается на гласный: только <b>-${g === 'en' ? 'n' : 't'}</b>.`,
+  double: () => 'Короткий слог на -m или -n: <b>согласный удваивается</b>.',
+  elerOr: () => 'En-слова на <b>-el, -er</b>, -or получают только <b>-n</b>.',
+  etter: () => 'Ett-слова на <b>-er теряют e</b>: papper → pappret.',
+  um: () => 'Ett-слова на -um/-ium: -um заменяется на <b>-et</b>: museum → museet.',
+};
+
+function grammarNouns() {
+  const seen = new Set(), out = [];
+  for (const c of cards) {
+    const m = c.sv.match(/^(en|ett) ([a-zåäöé]+)$/i);
+    if (!m || seen.has(m[2])) continue;
+    seen.add(m[2]);
+    out.push({ g: m[1], base: m[2], ru: c.ru, lessonId: c.lessonId });
+  }
+  return out;
+}
+
+function definiteOf(g, b) {
+  if (b in DEF_OVERRIDES) return DEF_OVERRIDES[b] && { forms: [DEF_OVERRIDES[b][0]], rule: DEF_OVERRIDES[b][1] };
+  if (b === 'knä') return { forms: ['knäet', 'knät'], rule: 'vowel' };
+  if (/[aeiouyåäö]$/.test(b)) return { forms: [b + (g === 'en' ? 'n' : 't')], rule: 'vowel' };
+  if (g === 'en' && /(el|er|or)$/.test(b)) return { forms: [b + 'n'], rule: 'elerOr' };
+  if (g === 'ett' && /er$/.test(b)) return { forms: [b.slice(0, -2) + 'ret'], rule: 'etter' };
+  return { forms: [b + (g === 'en' ? 'en' : 'et')], rule: 'cons' };
+}
+
+function genderHint(n) {
+  const hit = GENDER_SUFFIXES.find(([, s]) => n.base.endsWith(s) && n.base.length > s.length + 1);
+  if (!hit) return 'По окончанию род не угадать: это слово надо запомнить вместе с артиклем.';
+  if (hit[0] === n.g) return `Слова на <b>-${hit[1]}</b> почти всегда ${hit[0]}-слова${hit[1] === 'a' ? ': en väska → väskan' : ''}.`;
+  return `Исключение: слова на -${hit[1]} обычно ${hit[0]}-слова, но <b>${n.g} ${esc(n.base)}</b> надо запомнить.`;
+}
+
+function articleItem(n) {
+  return {
+    kind: 'article', label: 'en или ett?', lang: 'sv', promptHTML: esc(n.base), sub: n.ru,
+    options: ['en', 'ett'], answer: n.g, fixedOrder: true,
+    explainHTML: `<div><b lang="sv">${n.g} ${esc(n.base)}</b></div><div class="small">${genderHint(n)}</div>`,
+    reviewHTML: `<b lang="sv">${n.g} ${esc(n.base)}</b> <span class="muted">(${esc(n.ru)})</span>`,
+  };
+}
+
+function endingItem(n) {
+  const d = definiteOf(n.g, n.base);
+  if (!d) return null;
+  const answer = d.forms[0], b = n.base, last = b.slice(-1);
+  const cand = [b + 'en', b + 'et', b + 'n', b + 't', b + last + 'en', b + last + 'et'];
+  if (/e[lrn]$/.test(b)) cand.push(b.slice(0, -2) + b.slice(-1) + (n.g === 'en' ? 'en' : 'et'));
+  if (/um$/.test(b)) cand.push(b.slice(0, -2) + 'et', b + 'met');
+  const wrong = shuffle([...new Set(cand)].filter(x => !d.forms.includes(x)));
+  const why = DEF_RULES[d.rule](n.g);
+  return {
+    kind: 'ending', label: 'Определённая форма', lang: 'sv', promptHTML: `${n.g} ${esc(b)} → …`, sub: n.ru,
+    options: shuffle([answer, ...wrong.slice(0, 3)]), answer,
+    explainHTML: `<div class="small">${why}${d.forms.length > 1 ? ` Можно и <b lang="sv">${esc(d.forms[1])}</b>.` : ''}</div>`,
+    reviewHTML: `<b lang="sv">${n.g} ${esc(b)} → ${esc(d.forms.join(' / '))}</b> <span class="muted">— ${why.replace(/<[^>]+>/g, '')}</span>`,
+  };
+}
+
+function contextItems() {
+  const out = [];
+  for (const l of lessons) for (const x of l.exercises || []) {
+    if (!/bestämd/i.test(x.title || '')) continue;
+    for (const p of x.parts || []) {
+      if (p.type !== 'check' || !p.prompt || p.answer?.length !== 1) continue;
+      out.push({
+        kind: 'context', label: 'Неопределённая или определённая?', lang: 'sv',
+        promptHTML: esc(p.prompt).replace(/\n/g, '<br>'), options: [...p.options], answer: p.answer[0], fixedOrder: true,
+        explainHTML: p.note ? `<div class="small">${esc(p.note)}</div>` : '',
+        reviewHTML: `<b lang="sv">${esc(p.answer[0])}</b>${p.note ? ` <span class="muted">— ${esc(p.note)}</span>` : ''}`,
+      });
+    }
+  }
+  return out;
+}
+
+const GRAMMAR_MODES = {
+  articles: { icon: '🏷️', title: 'Артикль: en или ett', text: 'Угадайте род по слову и окончанию' },
+  endings: { icon: '🔚', title: 'Определённая форма', text: '-en / -et / -n / -t, удвоение, -el/-er/-or' },
+  context: { icon: '💬', title: 'Форма по контексту', text: 'en flickvän или flickvännen? Диалоги из тетради' },
+  mix: { icon: '🎲', title: 'Всё вперемешку', text: 'Артикли, окончания и контекст' },
+};
+const GRAMMAR_SIZE = 20;
+
+function grammarSectionHTML() {
+  const r = store.get('sv.grammar.v1', {});
+  return `<h2>Грамматика</h2>
+    <section class="modes">
+      ${Object.entries(GRAMMAR_MODES).map(([k, m]) => `<a class="mode" href="#/grammar/${k}"><div class="icon">${m.icon}</div><b>${m.title}</b><span>${m.text}${r[k] ? ` · лучший результат ${r[k].best}%` : ''}</span></a>`).join('')}
+    </section>`;
+}
+
+function grammarPage(mode = 'mix') {
+  if (!GRAMMAR_MODES[mode]) mode = 'mix';
+  const nouns = shuffle(grammarNouns());
+  const art = () => nouns.map(articleItem);
+  const end = () => nouns.map(endingItem).filter(Boolean);
+  const ctx = () => shuffle(contextItems());
+  let items;
+  if (mode === 'articles') items = art().slice(0, GRAMMAR_SIZE);
+  else if (mode === 'endings') items = end().slice(0, GRAMMAR_SIZE);
+  else if (mode === 'context') items = ctx();
+  else items = shuffle([...art().slice(0, 8), ...end().slice(8, 16), ...ctx().slice(0, 4)]);
+  if (!items.length) return emptyState('🤷', 'Пока нет заданий', '', '<a class="btn" href="#/">На главную</a>');
+  items = items.map(it => it.fixedOrder ? it : { ...it, options: shuffle(it.options) });
+  runChoice({
+    items, title: GRAMMAR_MODES[mode].title, restart: () => grammarPage(mode),
+    onFinish: (score, total) => {
+      const r = store.get('sv.grammar.v1', {});
+      const pct = Math.round(score / total * 100);
+      r[mode] = { last: pct, best: Math.max(pct, r[mode]?.best || 0), t: Date.now() };
+      store.set('sv.grammar.v1', r);
+    },
+  });
+}
+
 // ---------- Audio ----------
 // Tracks are streamed by the server from api/audio/<id>; the source URLs are private to the server.
 
@@ -1280,7 +1414,7 @@ function exercisePage(lessonId, exId) {
   render();
 }
 
-const routes = { '': home, lesson: lessonPage, cards: cardsPage, review: reviewPage, quiz: quizPage, type: typePage, drill: drillPage, ex: exercisePage };
+const routes = { '': home, lesson: lessonPage, cards: cardsPage, review: reviewPage, quiz: quizPage, type: typePage, drill: drillPage, ex: exercisePage, grammar: grammarPage };
 
 function route() {
   onKey = null;
